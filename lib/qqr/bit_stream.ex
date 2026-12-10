@@ -13,7 +13,7 @@ defmodule QQR.BitStream do
     if available(stream) < n do
       :error
     else
-      <<_skip::size(offset), value::size(n), _rest::bits>> = data
+      <<_skip::size(^offset), value::size(^n), _rest::bits>> = data
       {:ok, value, %{stream | bit_offset: offset + n}}
     end
   end
